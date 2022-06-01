@@ -55,7 +55,7 @@ Values reloaded by a datapack reload (`/reload` command)
 - `normal_drop_chance`
 - `max_drop_chance`
 
-## Overriding Builtin Crystals
+## Overriding builtin crystals
 
 The builtin crystal definitions can be overriden by providing a JSON file with the material name (can be found from the crystal item names of the respective material).
 
