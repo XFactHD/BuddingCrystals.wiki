@@ -1,5 +1,3 @@
-# Custom Crystals
-
 Custom crystals can be defined by adding a JSON file to the buddingcrystals folder in the game directory. \
 This folder will be created when the mod is loaded for the first time.
 
