@@ -61,7 +61,7 @@ The builtin crystal definitions can be overriden by providing a JSON file with t
 
 ## Overriding generated resources
 
-The runtime generated resource pack and datapack are placed at the lowest priorite and can therefore be overriden by providing the entries to replace in a normal resource pack or datapack.
+The runtime generated resource pack and datapack are placed at the lowest priority and can therefore be overriden by providing the entries to replace in a normal resource pack or datapack.
 
 The names and paths of the relevant generated files are as follows:
 
@@ -74,3 +74,7 @@ The names and paths of the relevant generated files are as follows:
 - Recipes: `buddingcrystals/recipes/<block name>.json`
 
 Examples of those files in the form of the data for the builtin crystals can be found in the mentioned paths here: <https://github.com/XFactHD/BuddingCrystals/tree/1.18.x/src/generated/resources>
+
+## Known issues
+
+- If the texture(s) specified in the crystal definition file are located in the resources folder of KubeJS, they will not be available for the generation of the block and item textures. This is a limitation in the interaction of DynamicAssetGenerator and KubeJS in 1.18.2 (and potentially also 1.19.2). To get around this, you need to place the textures in a proper resource pack.
