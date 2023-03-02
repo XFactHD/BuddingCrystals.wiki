@@ -1,6 +1,8 @@
 Custom crystals can be defined by adding a JSON file to the buddingcrystals folder in the game directory. \
 This folder will be created when the mod is loaded for the first time.
 
+This document covers the second version of the format, see [this revision](https://github.com/XFactHD/BuddingCrystals/wiki/Custom-Crystals/146fced8dd7ff8f56c51efaf79e63eeb0ef10e26) for the legacy format.
+
 ## Format
 
 The file name should be the name of the material and must follow a few rules:
@@ -11,10 +13,26 @@ The file name should be the name of the material and must follow a few rules:
 
 ### Example
 
+Single source texture for crystals and budding block:
 ```
 {
     "translation": "Iron",
     "texture": "minecraft:item/iron_ingot",
+    "growth_chance": 1,
+    "dropped_item": "minecraft:iron_ingot",
+    "normal_drop_chance": 7,
+    "max_drop_chance": 10
+}
+```
+
+Separate source textures for crystals and budding block:
+```
+{
+    "translation": "Iron",
+    "texture": {
+        "crystal_texture": "minecraft:item/iron_ingot",
+        "budding_texture": "minecraft:block/iron_block"
+    },
     "growth_chance": 1,
     "dropped_item": "minecraft:iron_ingot",
     "normal_drop_chance": 7,
@@ -28,9 +46,7 @@ All keys are required unless stated otherwise
 
 - `translation`: The english translation of the material, used for dynamic resourcepack
 - `compat_mod`: The mod ID of the mod that provides the resource, used to disable recipe loading when the mod is not present to avoid datapack errors
-- `crystal_texture`: The source texture used to generate the textures of the growing crystals (optional)
-- `budding_texture`: The source texture used to generate the texture of the budding block (optional)
-- `texture`: The source texture used to generate the textures of the growind crystals and the budding block. Ignored and optional if both of the above entries are present, otherwise must be present
+- `texture`: Either the source texture used to generate the textures of both the growing crystals and the budding block or an object containing separate textures used to generate the textures of the growing crystals (key: `crystal_texture`) and the budding block (key: `budding_texture`) respectively
 - `growth_chance`: The inverse chance of a crystal to grow in a random tick. A value of 1 means it will grow every random tick, higher values lead to a lower chance. Must be higher than 1
 - `recipe_item`: The item to use in the recipe for the budding block (optional)
 - `dropped_item`: The item to be dropped when the fully grown crystal is broken. Also used as the recipe ingredient for the budding block when `recipe_item` is not present
@@ -44,8 +60,6 @@ Certain values of the definition can be reloaded while the game is running throu
 Values reloaded by a resource reload (F3 + T or switching resource pack):
 
 - `translation`
-- `crystal_texture`
-- `budding_texture`
 - `texture`
 
 Values reloaded by a datapack reload (`/reload` command)
