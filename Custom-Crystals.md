@@ -14,7 +14,7 @@ The file name should be the name of the material and must follow a few rules:
 ### Example
 
 Single source texture for crystals and budding block:
-```
+```json
 {
     "translation": "Iron",
     "texture": "minecraft:item/iron_ingot",
@@ -26,7 +26,7 @@ Single source texture for crystals and budding block:
 ```
 
 Separate source textures for crystals and budding block:
-```
+```json
 {
     "translation": "Iron",
     "texture": {
